@@ -21,6 +21,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 - Adopted for new src structure (7d6f773)
 - Cleaned up (5f5345c)
 - Updated dependencies (842678f)
+- The Linux packages are built on Ubuntu 22.04, so they install and load on Debian 12 and Ubuntu 22.04/24.04, and the .deb depends on the runtime libraries the driver needs (it depended on libexpat-dev and libssl-dev)
 
 ## v15.0.0 - 2021-07-01
 

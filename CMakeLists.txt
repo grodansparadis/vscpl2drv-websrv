@@ -33,16 +33,26 @@ project(vscpl2drv-websrv LANGUAGES CXX C)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.cmake)
 set(PACKAGE_AUTHOR "Ake Hedman, the VSCP Project")
 
-# Version settings
+# Version settings, from src/version.h (the version the driver reports), so
+# the packages and the driver always have the same version
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/version.h")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/version.h" _version_h)
+foreach(_part MAJOR MINOR RELEASE)
+  if(NOT _version_h MATCHES "#define[ \t]+${_part}_VERSION[ \t]+([0-9]+)")
+    message(FATAL_ERROR "${_part}_VERSION not found in src/version.h")
+  endif()
+  set(_v_${_part} "${CMAKE_MATCH_1}")
+endforeach()
 if(NOT DEFINED MAJOR_VERSION)
-    SET(MAJOR_VERSION "15")
+    SET(MAJOR_VERSION "${_v_MAJOR}")
 endif()
 if(NOT DEFINED MINOR_VERSION)
-    SET(MINOR_VERSION "0")
+    SET(MINOR_VERSION "${_v_MINOR}")
 endif()
 if(NOT DEFINED PATCH_VERSION)
-    SET(PATCH_VERSION "0")
+    SET(PATCH_VERSION "${_v_RELEASE}")
 endif()
+message(STATUS "vscpl2drv-websrv version ${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION}")
 
 # Prevent abi warnings in nlohmann
 SET(GCC_VSCP_COMPILE_FLAGS "-Wno-psabi")
@@ -67,7 +77,7 @@ if(NOT DEFINED APP_URL)
 endif()
 
 if(NOT DEFINED APP_VERSION)
-  set(APP_VERSION, "${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION}")
+  set(APP_VERSION "${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION}")
 endif()
 
 # Man build and install

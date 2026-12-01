@@ -1,6 +1,6 @@
 # vscpl2drv-websrv
 
-<img src="https://vscp.org/images/logo.png" width="100">
+<img src="./logo.png" width="100">
 
 Available for: **Linux** (vscpl2drv-websrv.so), **Windows** (vscpl2drv-websrv.dll)
 

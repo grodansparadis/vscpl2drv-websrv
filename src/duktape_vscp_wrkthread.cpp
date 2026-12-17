@@ -193,7 +193,7 @@ actionJavascriptThread(void *pData)
     duk_push_string(ctx, (const char *)pActionObj->m_strScript.c_str());
     if (0 != duk_peval(ctx)) {
         spdlog::get("logger")->error(
-               "[Javascript execution] - JavaScript failed to execute: %s",
+               "[Javascript execution] - JavaScript failed to execute: {}",
                duk_safe_to_string(ctx, -1));
     }
 

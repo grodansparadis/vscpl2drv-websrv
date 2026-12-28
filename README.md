@@ -2,6 +2,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://docs.vscp.org/>
+
 Available for: **Linux** (vscpl2drv-websrv.so), **Windows** (vscpl2drv-websrv.dll)
 
 The vscp2drv-websrv driver act as a web and a websocket(ws1/ws2) and a REST server for VSCP. Users or IoT/m2m devices with different privileges and rights can connect to the exported interface and send/receive VSCP events.
